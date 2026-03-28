@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>साहेब-ई-रिक्शा - ई-रिक्शा शोरूम | लवन रोड, बलौदा बाजार</title>
+    <meta name="description" content="साहेब-ई-रिक्शा - बलौदा बाजार में सबसे अच्छे दामों पर ई-रिक्शा। पैसेंजर गाड़ी ₹2,00,000 से और लोडर गाड़ी ₹2,15,000 से शुरू। लिथियम बैटरी के साथ।">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            font-size: 1.1rem;
+        }
+        .phone {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/><circle fill="%23ff6b35" cx="200" cy="150" r="80"/><circle fill="%23f7931e" cx="800" cy="200" r="100"/><rect fill="%23333" x="900" y="300" width="200" height="120" rx="10"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: #e55a2b;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+        }
+        .product-icon {
+            font-size: 4rem;
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #28a745;
+            margin: 20px 0;
+        }
+        .product-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        .product-features li {
+            padding: 8px 0;
+            font-size: 1.1rem;
+        }
+        .product-features li i {
+            color: #f7931e;
+            margin-right: 10px;
+        }
+        
+        /* Location Section */
+        .location {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .location-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .location-item i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        .contact-form {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,53,0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            animation: whatsapp-blink 2s infinite;
+        }
+        .whatsapp-float:hover {
+            background-color: #20ba5a;
+            transform: scale(1.1);
+        }
+        @keyframes whatsapp-blink {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-rickshaw"></i> साहेब-ई-रिक्शा
+                </div>
+                <div class="contact-info">
+                    <a href="tel:6267874045" class="phone">
+                        <i class="fas fa-phone"></i> 6267874045
+                    </a>
+                    <a href="tel:6261407420" class="phone">
+                        <i class="fas fa-phone"></i> 6261407420
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>साहेब-ई-रिक्शा</h1>
+                <p>बलौदा बाजार का सबसे भरोसेमंद ई-रिक्शा शोरूम<br>
+                लिथियम बैटरी के साथ सबसे अच्छे दाम!</p>
+                <a href="#products" class="cta-button">अभी खरीदें</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">हमारे उत्पाद</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>पैसेंजर ई-रिक्शा</h3>
+                    <div class="product-price">₹2,00,000 से शुरू</div>
+                    <ul class="product-features">
+                        <li><i class="fas fa-battery-full"></i> लिथियम बैटरी</li>
+                        <li><i class="fas fa-crown"></i> सुनेहरी कंपनी</li>
+                        <li><i class="fas fa-users"></i> 4-6 पैसेंजर</li>
+                        <li><i class="fas fa-shield-alt"></i> फुल वारंटी</li>
+                        <li><i class="fas fa-truck"></i> फ्री होम डिलीवरी</li>
+                    </ul>
+                    <a href="tel:6267874045" class="cta-button">अभी कॉल करें</a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                    <h3>लोडर ई-रिक्शा</h3>
+                    <div class="product-price">₹2,15,000 से शुरू</div>
+                    <ul class="product-features">
+                        <li><i class="fas fa-battery-full"></i> लिथियम बैटरी</li>
+                        <li><i class="fas fa-crown"></i> विजय कंपनी</li>
+                        <li><i class="fas fa-weight-hanging"></i> भारी लोड क्षमता</li>
+                        <li><i class="fas fa-shield-alt"></i> फुल वारंटी</li>
+                        <li><i class="fas fa-truck"></i> फ्री होम डिलीवरी</li>
+                    </ul>
+                    <a href="tel:6261407420" class="cta-button">अभी कॉल करें</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location">
+        <div class="container">
+            <h2 class="section-title">हमारा पता</h2>
+            <div class="location-content">
+                <div class="location-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>लवन रोड, बलौदा बाजार</h3>
+                    <p>छत्तीसगढ़</p>
+                </div>
+                <div class="location-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>समय</h3>
+                    <p>सुबह 8:00 से रात 8:00 तक<br>सप्ताह के सभी दिन</p>
+                </div>
+                <div class="location-item">
+                    <i class="fas fa-handshake"></i>
+                    <h3>हमारी गारंटी</h3>
+                    <p>सर्वश्रेष्ठ क्वालिटी<br>बेस्ट प्राइस<br>फुल सर्विस</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title">हमसे संपर्क करें</h2>
+            <div class="contact-grid">
+                <div>
+                    <h3><i class="fas fa-phone"></i> फोन करें</h3>
+                    <p style="font-size: 1.5rem; margin: 20px 0;">
+                        <a href="tel:6267874045" style="color: #ff6b35; text-decoration: none;">6267874045</a><br>
+                        <a href="tel:6261407420" style="color: #ff6b35; text-decoration: none;">6261407420</a>
+                    </p>
+                    <h3><i class="fas fa-whatsapp"></i> व्हाट्सएप</h3>
+                    <p>ऊपर व्हाट्सएप बटन पर क्लिक करें</p>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="आपका नाम" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="आपका मोबाइल नंबर" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="आपका ईमेल (वैकल्पिक)">
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="5" placeholder="आपकी आवश्यकता बताएं..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">भेजें</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 साहेब-ई-रिक्शा | लवन रोड, बलौदा बाजार, छत्तीसगढ़ | सभी अधिकार सुरक्षित</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/916267874045?text=नमस्ते!%20मैं%20ई-रिक्शा%20के%20बारे%20में%20जानना%20चाहता%20हूँ" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('धन्यवाद! आपकी जानकारी हमारे पास पहुँच गई है। हम जल्द ही आपसे संपर्क करेंगे।');
+            this.reset();
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 107, 53, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #ff6b35, #f7931e)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script
